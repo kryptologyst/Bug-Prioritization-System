@@ -1,0 +1,36 @@
+# Development configuration for Bug Prioritization System
+
+model:
+  name: "bert-base-uncased"
+  max_length: 128  # Shorter for faster development
+  batch_size: 8
+  learning_rate: 5e-5
+  num_epochs: 1  # Quick training
+  dropout: 0.1
+  weight_decay: 0.01
+
+data:
+  train_size: 0.7
+  val_size: 0.15
+  test_size: 0.15
+  random_seed: 42
+  max_samples: 100  # Small dataset for development
+  min_description_length: 5
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+  cost_weights:
+    critical: 10.0
+    high: 5.0
+    medium: 2.0
+    low: 1.0
+  threshold_optimization: false
+  cross_validation_folds: 3
+
+device: "cpu"  # Force CPU for development
+log_level: "DEBUG"
+output_dir: "outputs"

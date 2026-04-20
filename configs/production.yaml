@@ -1,0 +1,38 @@
+# Production configuration for Bug Prioritization System
+
+model:
+  name: "distilbert-base-uncased"  # Faster inference
+  max_length: 256  # Shorter for speed
+  batch_size: 32
+  learning_rate: 1e-5
+  num_epochs: 5
+  dropout: 0.2
+  weight_decay: 0.01
+
+data:
+  train_size: 0.8
+  val_size: 0.1
+  test_size: 0.1
+  random_seed: 42
+  max_samples: null  # Use all available data
+  min_description_length: 5
+
+evaluation:
+  metrics:
+    - "precision"
+    - "recall"
+    - "f1"
+    - "aucpr"
+    - "precision_at_k"
+    - "cost_savings"
+  cost_weights:
+    critical: 20.0
+    high: 10.0
+    medium: 3.0
+    low: 1.0
+  threshold_optimization: true
+  cross_validation_folds: 10
+
+device: "auto"
+log_level: "WARNING"
+output_dir: "outputs"
